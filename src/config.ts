@@ -1,4 +1,4 @@
-﻿export interface SpawnConfig {
+export interface SpawnConfig {
   baseIntervalMs: number;
   minIntervalMs: number;
   rampDurationS: number;

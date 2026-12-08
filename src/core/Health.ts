@@ -1,4 +1,4 @@
-﻿export class Health {
+export class Health {
   private _current: number;
 
   constructor(private readonly _max: number) {

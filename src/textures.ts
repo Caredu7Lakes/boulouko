@@ -1,4 +1,4 @@
-﻿import Phaser from 'phaser';
+import Phaser from 'phaser';
 
 // Sprites procedurais (gerados em runtime). Troca-se por um atlas real depois
 // substituindo apenas este arquivo; as chaves (TEX) sao o contrato.

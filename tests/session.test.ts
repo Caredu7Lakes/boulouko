@@ -1,4 +1,4 @@
-﻿import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { StubSessionGateway } from '../src/core/session';
 
 describe('StubSessionGateway', () => {

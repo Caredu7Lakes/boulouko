@@ -1,4 +1,4 @@
-﻿import type { SpawnConfig } from '../config';
+import type { SpawnConfig } from '../config';
 
 // Intervalo entre spawns decai linearmente de base->min ao longo de rampDurationS.
 export function spawnIntervalMs(elapsedS: number, cfg: SpawnConfig): number {

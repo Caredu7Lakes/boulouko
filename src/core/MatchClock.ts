@@ -1,4 +1,4 @@
-﻿export class MatchClock {
+export class MatchClock {
   private _elapsedMs = 0;
 
   constructor(private readonly _durationMs: number) {

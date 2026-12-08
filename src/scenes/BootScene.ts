@@ -1,4 +1,4 @@
-﻿import Phaser from 'phaser';
+import Phaser from 'phaser';
 import { buildTextures } from '../textures';
 
 // Sem assets externos: gera as texturas procedurais e entra na arena.

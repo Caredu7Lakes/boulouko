@@ -1,4 +1,4 @@
-﻿import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { spawnIntervalMs, SpawnAccumulator } from '../src/core/WavePlan';
 import type { SpawnConfig } from '../src/config';
 

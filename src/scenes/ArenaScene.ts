@@ -1,4 +1,4 @@
-﻿import Phaser from 'phaser';
+import Phaser from 'phaser';
 import type { MatchConfig } from '../config';
 import { MatchClock } from '../core/MatchClock';
 import { SpawnAccumulator, spawnIntervalMs } from '../core/WavePlan';

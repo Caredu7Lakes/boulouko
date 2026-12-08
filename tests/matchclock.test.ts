@@ -1,4 +1,4 @@
-﻿import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { MatchClock } from '../src/core/MatchClock';
 
 describe('MatchClock', () => {

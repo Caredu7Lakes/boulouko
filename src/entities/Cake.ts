@@ -1,4 +1,4 @@
-﻿import Phaser from 'phaser';
+import Phaser from 'phaser';
 import { Health } from '../core/Health';
 import { TEX } from '../textures';
 

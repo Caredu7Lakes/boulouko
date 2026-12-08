@@ -1,4 +1,4 @@
-﻿// Dispara cada marco (ms) uma unica vez quando o tempo decorrido o cruza.
+// Dispara cada marco (ms) uma unica vez quando o tempo decorrido o cruza.
 export class EventTimeline {
   private readonly _marks: number[];
   private _fired = 0;

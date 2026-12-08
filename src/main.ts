@@ -1,4 +1,4 @@
-﻿import Phaser from 'phaser';
+import Phaser from 'phaser';
 import { matchConfig } from './config';
 import { StubSessionGateway } from './core/session';
 import { BootScene } from './scenes/BootScene';

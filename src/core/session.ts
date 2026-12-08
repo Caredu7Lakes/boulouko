@@ -1,4 +1,4 @@
-﻿// Contrato de sessao do BolouKO. Em producao, o codigo de uso unico e emitido
+// Contrato de sessao do BolouKO. Em producao, o codigo de uso unico e emitido
 // pelo backend do BolouKO (POST /access-codes, chamado pelo Casa de Bolo ao
 // confirmar a encomenda) e trocado por um token aqui (POST /sessions/redeem).
 // expiresAt e AUTORIDADE do servidor; o client apenas reflete.
