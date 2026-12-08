@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { matchConfig } from './config';
 import { StubSessionGateway } from './core/session';
 import { BootScene } from './scenes/BootScene';
+import { CharSelectScene } from './scenes/CharSelectScene';
 import { ArenaScene } from './scenes/ArenaScene';
 import { EndScene } from './scenes/EndScene';
 
@@ -9,7 +10,7 @@ async function start(): Promise<void> {
   const params = new URLSearchParams(location.search);
   const dev = params.get('dev') === '1';
   const code = params.get('code') ?? 'DEMO-CODE';
-  const characterId = params.get('char') ?? 'hero';
+  const characterId = params.get('char') ?? '';
 
   const cfg = matchConfig(dev);
 
@@ -28,7 +29,7 @@ async function start(): Promise<void> {
       height: 540,
     },
     physics: { default: 'arcade', arcade: { debug: false } },
-    scene: [BootScene, ArenaScene, EndScene],
+    scene: [BootScene, CharSelectScene, ArenaScene, EndScene],
   });
 
   game.registry.set('matchConfig', cfg);

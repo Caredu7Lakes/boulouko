@@ -14,6 +14,15 @@ describe('MatchClock', () => {
     expect(c.isComplete).toBe(true);
   });
 
+  it('expoe progresso 0..1', () => {
+    const c = new MatchClock(1000);
+    expect(c.progress).toBe(0);
+    c.advance(250);
+    expect(c.progress).toBe(0.25);
+    c.advance(1000);
+    expect(c.progress).toBe(1);
+  });
+
   it('rejeita duracao e delta invalidos', () => {
     expect(() => new MatchClock(0)).toThrow();
     expect(() => new MatchClock(10).advance(-1)).toThrow();

@@ -14,5 +14,6 @@ export class MatchClock {
   get elapsedS(): number { return this._elapsedMs / 1000; }
   get remainingMs(): number { return this._durationMs - this._elapsedMs; }
   get remainingS(): number { return this.remainingMs / 1000; }
+  get progress(): number { return this._elapsedMs / this._durationMs; }
   get isComplete(): boolean { return this._elapsedMs >= this._durationMs; }
 }

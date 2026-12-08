@@ -1,12 +1,12 @@
 import Phaser from 'phaser';
+import { CHARACTERS, characterTextureKey } from './data/characters';
+import { INVADER_TYPES, invaderTextureKey } from './data/invaders';
 
-// Sprites procedurais (gerados em runtime). Troca-se por um atlas real depois
-// substituindo apenas este arquivo; as chaves (TEX) sao o contrato.
+// Sprites procedurais (gerados em runtime). Personagens e invasores saem dos
+// dados em ./data; troca-se por um atlas real depois sem mexer na logica.
 export const TEX = {
   floor: 'tex-floor',
   cake: 'tex-cake',
-  hero: 'tex-hero',
-  invader: 'tex-invader',
   allyBoy: 'tex-ally-boy',
   allyGirl: 'tex-ally-girl',
 } as const;
@@ -14,10 +14,10 @@ export const TEX = {
 export function buildTextures(scene: Phaser.Scene): void {
   buildFloor(scene);
   buildCake(scene);
-  humanoid(scene, TEX.hero, 0x2a9d8f, 0x3a2a1a, false, false); // jogador
-  humanoid(scene, TEX.invader, 0x9b2226, 0x555555, false, true); // invasor faminto
   humanoid(scene, TEX.allyBoy, 0x4361ee, 0xffd54a, false, false); // menino loiro
   humanoid(scene, TEX.allyGirl, 0xe07bb3, 0xffd54a, true, false); // menina loira cacheada
+  for (const c of CHARACTERS) humanoid(scene, characterTextureKey(c.id), c.body, c.hair, c.curly, false);
+  for (const inv of INVADER_TYPES) humanoid(scene, invaderTextureKey(inv.id), inv.body, inv.hair, inv.curly, true);
 }
 
 function gfx(scene: Phaser.Scene): Phaser.GameObjects.Graphics {

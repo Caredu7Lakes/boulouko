@@ -33,6 +33,6 @@ export class EndScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
 
-    btn.on('pointerup', () => this.scene.start('Arena'));
+    btn.on('pointerup', () => this.scene.start('CharSelect'));
   }
 }
