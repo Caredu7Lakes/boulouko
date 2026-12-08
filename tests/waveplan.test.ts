@@ -6,9 +6,6 @@ const cfg: SpawnConfig = {
   baseIntervalMs: 2000,
   minIntervalMs: 500,
   rampDurationS: 100,
-  invaderSpeed: 50,
-  invaderHp: 50,
-  invaderDamage: 10,
 };
 
 describe('spawnIntervalMs', () => {

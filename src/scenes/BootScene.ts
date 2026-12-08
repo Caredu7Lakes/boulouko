@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { buildTextures } from '../textures';
 
-// Sem assets externos: gera as texturas procedurais e entra na arena.
+// Sem assets externos: gera as texturas procedurais e vai para a selecao.
 export class BootScene extends Phaser.Scene {
   constructor() {
     super('Boot');
@@ -9,6 +9,6 @@ export class BootScene extends Phaser.Scene {
 
   create(): void {
     buildTextures(this);
-    this.scene.start('Arena');
+    this.scene.start('CharSelect');
   }
 }

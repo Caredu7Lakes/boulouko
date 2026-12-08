@@ -2,16 +2,11 @@ export interface SpawnConfig {
   baseIntervalMs: number;
   minIntervalMs: number;
   rampDurationS: number;
-  invaderSpeed: number; // px/s
-  invaderHp: number;
-  invaderDamage: number; // dano ao bolo por invasor que alcanca
 }
 
 export interface MatchConfig {
   durationS: number; // 54 min = 3240
   cakeMaxHp: number;
-  playerDamage: number;
-  playerAttackRange: number;
   helperMarksS: number[]; // [1080, 2160] = 18min, 36min
   allyDamage: number;
   allyAttackCooldownMs: number;
@@ -22,8 +17,6 @@ export interface MatchConfig {
 export const DEFAULT_MATCH: MatchConfig = {
   durationS: 54 * 60,
   cakeMaxHp: 100,
-  playerDamage: 25,
-  playerAttackRange: 90,
   helperMarksS: [18 * 60, 36 * 60],
   allyDamage: 20,
   allyAttackCooldownMs: 900,
@@ -32,9 +25,6 @@ export const DEFAULT_MATCH: MatchConfig = {
     baseIntervalMs: 2600,
     minIntervalMs: 650,
     rampDurationS: 40 * 60,
-    invaderSpeed: 55,
-    invaderHp: 50,
-    invaderDamage: 10,
   },
 };
 
@@ -45,6 +35,6 @@ export function matchConfig(dev: boolean): MatchConfig {
     ...DEFAULT_MATCH,
     durationS: 60,
     helperMarksS: [20, 40],
-    spawn: { ...DEFAULT_MATCH.spawn, baseIntervalMs: 1200, minIntervalMs: 450, rampDurationS: 45 },
+    spawn: { baseIntervalMs: 1200, minIntervalMs: 450, rampDurationS: 45 },
   };
 }

@@ -4,15 +4,17 @@ import { MatchClock } from '../core/MatchClock';
 import { SpawnAccumulator, spawnIntervalMs } from '../core/WavePlan';
 import { EventTimeline } from '../core/EventTimeline';
 import type { GameSession } from '../core/session';
+import { getCharacter, characterTextureKey } from '../data/characters';
+import { pickInvaderType, invaderTextureKey } from '../data/invaders';
 import { TEX } from '../textures';
 import { Cake } from '../entities/Cake';
 import { Invader } from '../entities/Invader';
 import { Fighter } from '../entities/Fighter';
 
-// Loop nuclear da vertical slice: defender o bolo ate o tempo zerar.
+// Loop nuclear: defender o bolo ate o tempo zerar, com o personagem escolhido
+// e ondas de invasores de tipos liberados conforme o progresso da partida.
 export class ArenaScene extends Phaser.Scene {
   private cfg!: MatchConfig;
-  private session!: GameSession;
   private clock!: MatchClock;
   private readonly spawner = new SpawnAccumulator();
   private timeline!: EventTimeline;
@@ -31,13 +33,14 @@ export class ArenaScene extends Phaser.Scene {
     this.ended = false;
     this.allies.length = 0;
     this.cfg = this.registry.get('matchConfig') as MatchConfig;
-    this.session = this.registry.get('session') as GameSession;
+    const session = this.registry.get('session') as GameSession | undefined;
+    const characterId = (this.registry.get('characterId') as string | undefined) ?? session?.characterId;
+    const character = getCharacter(characterId);
 
     const w = this.scale.width;
     const h = this.scale.height;
 
-    // Duracao = min(config, janela da sessao) -> autoridade do servidor.
-    const sessionMs = Math.max(1000, this.session.expiresAt - Date.now());
+    const sessionMs = session ? Math.max(1000, session.expiresAt - Date.now()) : this.cfg.durationS * 1000;
     this.clock = new MatchClock(Math.min(this.cfg.durationS * 1000, sessionMs));
     this.timeline = new EventTimeline(this.cfg.helperMarksS.map((s) => s * 1000));
 
@@ -45,9 +48,9 @@ export class ArenaScene extends Phaser.Scene {
 
     this.cake = new Cake(this, w - 70, h / 2, this.cfg.cakeMaxHp);
     this.player = new Fighter(this, w - 150, h / 2, {
-      texture: TEX.hero,
-      damage: this.cfg.playerDamage,
-      range: this.cfg.playerAttackRange,
+      texture: characterTextureKey(character.id),
+      damage: character.damage,
+      range: character.range,
       cooldownMs: 0,
     });
 
@@ -86,14 +89,11 @@ export class ArenaScene extends Phaser.Scene {
 
     const alive = this.activeInvaders();
     for (const ally of this.allies) ally.autoFight(alive, delta);
-    for (const inv of alive) inv.moveToward(this.cake.x, this.cake.y, this.cfg.spawn.invaderSpeed);
+    for (const inv of alive) inv.moveToward(this.cake.x, this.cake.y);
 
     this.updateHud();
 
-    if (this.cake.health.isDead) {
-      this.finish(false);
-      return;
-    }
+    if (this.cake.health.isDead) { this.finish(false); return; }
     if (this.clock.isComplete) this.finish(true);
   }
 
@@ -102,8 +102,15 @@ export class ArenaScene extends Phaser.Scene {
   }
 
   private spawnInvader(): void {
+    const def = pickInvaderType(this.clock.progress, Math.random);
     const y = Phaser.Math.Between(60, this.scale.height - 40);
-    const inv = new Invader(this, -30, y, this.cfg.spawn.invaderHp, this.cfg.spawn.invaderDamage);
+    const inv = new Invader(this, -30, y, {
+      texture: invaderTextureKey(def.id),
+      hp: def.hp,
+      speed: def.speed,
+      cakeDamage: def.cakeDamage,
+    });
+    inv.setScale(def.scale);
     this.invaders.add(inv);
   }
 
