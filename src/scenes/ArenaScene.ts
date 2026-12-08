@@ -19,14 +19,19 @@ const H = 540;
 const WALL_H = 180;
 const WINDOW = { x: 290, y: 20, w: 380, h: 150 };
 const COUNTER = { left: 170, y: 330, h: 45 };
+const COUNTER_BOTTOM = COUNTER.y + COUNTER.h;
+// Bolo em repouso: dentro da cozinha, atras da janela.
+const CAKE_SPOT: Pt = { x: 480, y: 100 };
+// Trajeto do invasor: cruza o balcao pela passagem, sobe pela porta, anda pela
+// parede interna (lane ao fundo) e aparece ao lado do bolo atras da janela.
 const PASSAGE: Pt = { x: 85, y: COUNTER.y + COUNTER.h / 2 };
-const DOOR_IN: Pt = { x: 95, y: 230 };
-const CAKE_SPOT: Pt = { x: 480, y: 240 };
+const DOOR_IN: Pt = { x: 100, y: 210 };
+const BACK_LANE: Pt = { x: 100, y: 115 };
+const CAKE_SIDE: Pt = { x: 430, y: 115 };
 const EXIT: Pt = { x: 85, y: H + 30 };
 const PLAYER: Pt = { x: 480, y: 300 };
-const IN_PATH: Pt[] = [PASSAGE, DOOR_IN, CAKE_SPOT];
-const OUT_PATH: Pt[] = [DOOR_IN, PASSAGE, EXIT];
-const COUNTER_BOTTOM = COUNTER.y + COUNTER.h;
+const IN_PATH: Pt[] = [PASSAGE, DOOR_IN, BACK_LANE, CAKE_SIDE];
+const OUT_PATH: Pt[] = [BACK_LANE, DOOR_IN, PASSAGE, EXIT];
 
 export class ArenaScene extends Phaser.Scene {
   private cfg!: MatchConfig;
@@ -126,7 +131,7 @@ export class ArenaScene extends Phaser.Scene {
     }
 
     if (this.cakeStolen && this.carrier && this.carrier.active) {
-      this.cake.setPosition(this.carrier.x, this.carrier.y - 28);
+      this.cake.setPosition(this.carrier.x, this.carrier.y + 4);
     }
 
     for (const ally of this.allies) ally.autoThrow(this.chinelos, alive, delta);
@@ -141,7 +146,7 @@ export class ArenaScene extends Phaser.Scene {
     this.carrier = inv;
     inv.phase = 'out';
     inv.setWaypoints(OUT_PATH);
-    this.cake.setScale(0.6);
+    this.cake.setScale(0.55);
   }
 
   private returnCake(): void {
@@ -172,7 +177,7 @@ export class ArenaScene extends Phaser.Scene {
     const isFirst = this.allies.length === 0;
     const tex = isFirst ? TEX.allyBoy : TEX.allyGirl;
     const x = isFirst ? 320 : 640;
-    const ally = new Defender(this, x, 250, {
+    const ally = new Defender(this, x, 300, {
       texture: tex,
       damage: this.cfg.allyDamage,
       projectileSpeed: this.cfg.projectileSpeed,
