@@ -93,7 +93,8 @@ export class ArenaScene extends Phaser.Scene {
     });
 
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
-      this.player.throwAt(this.chinelos, { x: p.worldX, y: p.worldY });
+      const wp = this.cameras.main.getWorldPoint(p.x, p.y);
+      this.player.throwAt(this.chinelos, { x: wp.x, y: wp.y });
     });
 
     this.hudText = this.add

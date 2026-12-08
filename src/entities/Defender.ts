@@ -29,7 +29,7 @@ export class Defender extends Phaser.Physics.Arcade.Sprite {
     this.cooldown = Math.max(0, this.cooldown - deltaMs);
   }
 
-  // Jogador: arremessa em direcao a um ponto (toque). Respeita o cooldown.
+  // Jogador: arremessa em direcao a um ponto (toque/clique). Respeita o cooldown.
   throwAt(group: Phaser.Physics.Arcade.Group, to: Pt): boolean {
     if (this.cooldown > 0) return false;
     this.cooldown = this.cfg.cooldownMs;
@@ -51,7 +51,9 @@ export class Defender extends Phaser.Physics.Arcade.Sprite {
     const v = aim({ x: this.x, y: this.y }, to, this.cfg.projectileSpeed);
     this.setFlipX(to.x < this.x);
     this.scene.tweens.add({ targets: this, angle: this.flipX ? -14 : 14, yoyo: true, duration: 90 });
-    group.add(new Chinelo(this.scene, this.x, this.y - 6, v.x, v.y, this.cfg.damage));
+    const ch = new Chinelo(this.scene, this.x, this.y - 6, this.cfg.damage);
+    group.add(ch);
+    ch.fire(v.x, v.y);
   }
 
   private nearest(invaders: Invader[]): Invader | null {
