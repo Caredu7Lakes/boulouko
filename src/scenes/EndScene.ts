@@ -15,7 +15,7 @@ export class EndScene extends Phaser.Scene {
 
     this.add.rectangle(0, 0, w, h, data.victory ? 0x14532d : 0x4a1016).setOrigin(0, 0);
     this.add
-      .text(w / 2, h / 2 - 40, data.victory ? 'BOLO SALVO!' : 'O BOLO CAIU...', {
+      .text(w / 2, h / 2 - 40, data.victory ? 'BOLO SALVO!' : 'ROUBARAM O BOLO!', {
         fontFamily: 'monospace',
         fontSize: '42px',
         color: '#ffffff',
